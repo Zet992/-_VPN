@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  uav:
+    image: ...
+    container_name: uav_emulator
+    networks:
+      - uav_network
+    volumes:
+    - ./uav:/home/uav:rw
+    restart: unless-stopped
+    ports:
+      - "8080:8080"  # Пример порта для телеметрии
+
+  ground_station:
+    image: ...
+    container_name: ground_station
+    networks:
+      - uav_network
+    volumes:
+    - ./station:/home/station:rw
+    restart: unless-stopped
+    ports:
+      - "8081:8081"  # Пример порта для веб-интерфейса
+      - "14550:14550"  # Пример порта для MAVLink протокола
+
+networks:
+  uav_network:
+    driver: bridge
+    name: uav_communication_network
