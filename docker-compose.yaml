@@ -1,8 +1,6 @@
-version: '3.8'
-
 services:
   uav:
-    image: ...
+    image: ardupilot/ardupilot-dev-base:sha-f7612cba
     container_name: uav_emulator
     networks:
       - uav_network
@@ -13,7 +11,7 @@ services:
       - "8080:8080"  # Пример порта для телеметрии
 
   ground_station:
-    image: ...
+    image: ubuntu/apache2:latest 
     container_name: ground_station
     networks:
       - uav_network
@@ -21,7 +19,7 @@ services:
     - ./station:/home/station:rw
     restart: unless-stopped
     ports:
-      - "8081:8081"  # Пример порта для веб-интерфейса
+      - "8081:80"  # Пример порта для веб-интерфейса
       - "14550:14550"  # Пример порта для MAVLink протокола
 
 networks:
