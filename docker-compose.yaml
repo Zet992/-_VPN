@@ -1,6 +1,6 @@
 services:
   uav:
-    image: ardupilot/ardupilot-dev-base:sha-f7612cba
+    image: ubuntu:latest
     container_name: uav_emulator
     networks:
       - uav_network
