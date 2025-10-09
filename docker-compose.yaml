@@ -1,7 +1,8 @@
 services:
   uav:
-    image: ubuntu:latest
+    build: docker_uav/.
     container_name: uav_emulator
+    command: ["curl", "ground_station:80"]
     networks:
       - uav_network
     volumes:
